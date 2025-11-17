@@ -1,0 +1,86 @@
+<%- include('partials/header') %>
+
+<main class="form-container">
+    <div class="form-card">
+        <h2>Find a Blood Donor</h2>
+        <p class="subtitle">Enter patient details below to find nearby, available donors who match the required blood group. Our system will notify them instantly.</p>
+
+        <form id="findBloodForm">
+            <div class="form-group">
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" name="patientName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hospitalName">Hospital Name & Location</label>
+                <input type="text" id="hospitalName" name="hospitalName" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="bloodGroup">Blood Group Needed</label>
+                    <input type="text" id="bloodGroup" name="bloodGroup" required>
+                </div>
+                <div class="form-group half-width">
+                    <label for="unitsNeeded">Units Needed</label>
+                    <input type="number" id="unitsNeeded" name="unitsNeeded" min="1" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Urgency</label>
+                <div class="radio-group">
+                    <input type="radio" id="standard" name="urgency" value="standard" required>
+                    <label for="standard">Standard</label>
+                    <input type="radio" id="urgent" name="urgency" value="urgent">
+                    <label for="urgent">Urgent</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Raise Request</button>
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+document.getElementById("findBloodForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const patientName = document.getElementById("patientName").value.trim();
+    const hospitalName = document.getElementById("hospitalName").value.trim();
+    const bloodGroup = document.getElementById("bloodGroup").value.trim();
+    const unitsNeeded = parseInt(document.getElementById("unitsNeeded").value.trim(), 10);
+    const urgencyEl = document.querySelector('input[name="urgency"]:checked');
+    const urgency = urgencyEl ? urgencyEl.value : null;
+
+    if (!patientName || !hospitalName || !bloodGroup || !unitsNeeded || !urgency) {
+        alert("Please fill in all fields and select urgency before proceeding.");
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/requests', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                patient: patientName,
+                bloodGroup: bloodGroup,
+                urgency: urgency === 'urgent' ? 'Urgent' : 'Standard',
+                unitsRequired: unitsNeeded
+            })
+        });
+
+        if (response.ok) {
+            alert('Blood request submitted successfully!');
+            window.location.href = "/blood-bank-results";
+        } else {
+            alert('Failed to submit request. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Network error. Please check your connection.');
+    }
+});
+</script>

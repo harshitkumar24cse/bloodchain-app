@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<main class="home-section">
+    <div class="home-content">
+        <h1>Connect.Donate.Save Lives.</h1>
+        <p>The fastest way to find voluntary blood donors and manage blood requests. Your single drop can make an ocean of difference.</p>
+        <h2>Giving Blood Saves Lives</h2>
+        <div class="cta-buttons">
+            <a href="/find-blood" class="find-blood-btn">
+                <i class="fas fa-tint"></i> Find Blood
+            </a>
+            <a href="/donor-dashboard" class="become-donor-cta-btn">
+                <i class="fas fa-hand-holding-heart"></i> Become a Donor
+            </a>
+        </div>
+    </div>
+</main>
+
+<section class="stats-section">
+    <div class="stat-card">
+        <span class="stat-number">12467</span>
+        <span class="stat-text">Total Donors Registered</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">37890</span>
+        <span class="stat-text">Lives Saved</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">10512</span>
+        <span class="stat-text">Ongoing Blood Requests</span>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.stat-number').forEach(el => {
+        const target = parseInt(el.textContent.replace(/,/g,''),10) || 0;
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const t = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.textContent = target.toLocaleString();
+                clearInterval(t);
+            } else {
+                el.textContent = current.toLocaleString();
+            }
+        }, 10);
+    });
+});
+</script>

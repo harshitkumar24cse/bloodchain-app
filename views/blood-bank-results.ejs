@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Results - BloodChain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://cdn.pixabay.com/photo/2024/05/27/12/20/red-blood-cell-8791098_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D20000;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        nav a:hover {
+            color: #D20000;
+        }
+        
+        .results-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 3rem 5%;
+            margin: 2rem auto;
+            max-width: 1200px;
+            color: #333;
+        }
+        
+        .results-container h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            color: #D20000;
+        }
+        
+        .results-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .search-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-controls input, .search-controls select {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-controls input {
+            flex: 1;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+        
+        .result-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #D20000;
+        }
+        
+        .location {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .distance-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .book-btn {
+            background: #D20000;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .book-btn:hover {
+            background: #A30000;
+        }
+        
+        footer {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="https://static8.depositphotos.com/1378583/974/v/950/depositphotos_9744288-stock-illustration-blood-logo.jpg" alt="BloodChain Logo">
+        <span>BloodChain</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/find-blood">Find Blood</a></li>
+            <li><a href="/donor-dashboard">Donor Dashboard</a></li>
+            <li><a href="/hospital-dashboard">Hospital Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <a href="/login" style="text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #D20000; border-radius: 30px; color: #D20000; font-weight: bold;">Login</a>
+    </div>
+</header>
+
+<main class="results-container">
+    <h1>Available Blood Banks Nearby</h1>
+    <p class="results-subtitle">Showing 6 blood banks in your area</p>
+
+    <div class="search-controls">
+        <input type="search" id="searchInput" placeholder="Search by name or location...">
+        <select id="sortSelect">
+            <option value="distance">Sort by Distance</option>
+            <option value="units">Sort by Available Units</option>
+            <option value="name">Sort by Name</option>
+        </select>
+    </div>
+
+    <div class="results-grid" id="resultsGrid">
+        <div class="result-card">
+            <h3>City Blood Bank</h3>
+            <p class="location">123 Main Street, Anytown</p>
+            <div class="distance-info">
+                <span>📍 1.5 km away</span>
+                <span>🚗 5 min drive</span>
+                <strong>Units: 12</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('City Blood Bank', 12)">
+                🩸 Book Blood
+            </button>
+        </div>
+
+        <div class="result-card">
+            <h3>Red Cross Hospital</h3>
+            <p class="location">456 Oak Avenue, Anytown</p>
+            <div class="distance-info">
+                <span>📍 3.2 km away</span>
+                <span>🚗 10 min drive</span>
+                <strong>Units: 6</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('Red Cross Hospital', 6)">
+                🩸 Book Blood
+            </button>
+        </div>
+
+        <div class="result-card">
+            <h3>Gandhi Hospital</h3>
+            <p class="location">789 Pine Lane, Anytown</p>
+            <div class="distance-info">
+                <span>📍 5.0 km away</span>
+                <span>🚗 15 min drive</span>
+                <strong>Units: 9</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('Gandhi Hospital', 9)">
+                🩸 Book Blood
+            </button>
+        </div>
+
+        <div class="result-card">
+            <h3>Community Care Center</h3>
+            <p class="location">101 Elm Street, Anytown</p>
+            <div class="distance-info">
+                <span>📍 6.8 km away</span>
+                <span>🚗 20 min drive</span>
+                <strong>Units: 4</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('Community Care Center', 4)">
+                🩸 Book Blood
+            </button>
+        </div>
+
+        <div class="result-card">
+            <h3>Central General Hospital</h3>
+            <p class="location">202 Health Drive, Anytown East</p>
+            <div class="distance-info">
+                <span>📍 8.5 km away</span>
+                <span>🚗 25 min drive</span>
+                <strong>Units: 2</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('Central General Hospital', 2)">
+                🩸 Book Blood
+            </button>
+        </div>
+
+        <div class="result-card">
+            <h3>Apex Blood Donation Center</h3>
+            <p class="location">303 Main Road, Anytown West</p>
+            <div class="distance-info">
+                <span>📍 10.1 km away</span>
+                <span>🚗 30 min drive</span>
+                <strong>Units: 0</strong>
+            </div>
+            <button class="book-btn" onclick="bookBlood('Apex Blood Donation Center', 0)" style="background: #666;" disabled>
+                ❌ Out of Stock
+            </button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 BloodChain. Saving lives through blood donation.</p>
+        <p>Connect. Donate. Save Lives.</p>
+    </div>
+</footer>
+
+<script>
+function bookBlood(bankName, availableUnits) {
+    if (availableUnits <= 0) {
+        alert(`Sorry, ${bankName} has no available blood units.`);
+        return;
+    }
+    
+    if (confirm(`Book blood from ${bankName}? Available units: ${availableUnits}`)) {
+        alert(`Booking confirmed! ${bankName} has been notified.`);
+        // In real app, this would update the database
+    }
+}
+
+// Search functionality
+document.getElementById('searchInput').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const cards = document.querySelectorAll('.result-card');
+    
+    cards.forEach(card => {
+        const bankName = card.querySelector('h3').textContent.toLowerCase();
+        const location = card.querySelector('.location').textContent.toLowerCase();
+        
+        if (bankName.includes(searchTerm) || location.includes(searchTerm)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+
+// Sort functionality
+document.getElementById('sortSelect').addEventListener('change', function() {
+    alert(`Sorted by: ${this.value}`);
+    // In real app, this would reorder the results
+});
+</script>
+
+</body>
+</html>

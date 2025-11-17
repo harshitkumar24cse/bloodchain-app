@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="full-background">
+
+<header class="navbar">
+    <div class="logo">
+        <img src="https://static8.depositphotos.com/1378583/974/v/950/depositphotos_9744288-stock-illustration-blood-logo.jpg" 
+             alt="BloodChain Logo">
+        <span>BloodChain</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+            <li><a href="/find-blood" class="<%= page === 'find-blood' ? 'active' : '' %>">Find Blood</a></li>
+            <li><a href="/donor-dashboard" class="<%= page === 'donor-dashboard' ? 'active' : '' %>">Donor Dashboard</a></li>
+            <li><a href="/hospital-dashboard" class="<%= page === 'hospital-dashboard' ? 'active' : '' %>">Hospital Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <a href="/login" class="login-btn <%= page === 'login' ? 'active' : '' %>">Login</a>
+    </div>
+</header>

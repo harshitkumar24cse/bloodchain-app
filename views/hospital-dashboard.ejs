@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard - BloodChain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://cdn.pixabay.com/photo/2024/05/27/12/20/red-blood-cell-8791098_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D20000;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        nav a:hover {
+            color: #D20000;
+        }
+        
+        .dashboard-main {
+            padding: 2rem 5%;
+            min-height: 80vh;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #D20000;
+        }
+        
+        .activity-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            flex: 1;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .stat-number-dashboard {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-text-dashboard {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .activity-table {
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .status-label {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .status-label.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-label.fulfilled {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0.2rem;
+            font-size: 0.8rem;
+        }
+        
+        .fulfill-btn {
+            background: #28a745;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        
+        footer {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="https://static8.depositphotos.com/1378583/974/v/950/depositphotos_9744288-stock-illustration-blood-logo.jpg" alt="BloodChain Logo">
+        <span>BloodChain</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/find-blood">Find Blood</a></li>
+            <li><a href="/donor-dashboard">Donor Dashboard</a></li>
+            <li><a href="/hospital-dashboard" style="color: #D20000;">Hospital Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <a href="/login" style="text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #D20000; border-radius: 30px; color: #D20000; font-weight: bold;">Login</a>
+    </div>
+</header>
+
+<main class="dashboard-main">
+    <div class="dashboard-card">
+        <h2>Hospital Dashboard</h2>
+        
+        <div class="activity-stats">
+            <div class="stat-box">
+                <span class="stat-number-dashboard" id="pendingCount">3</span>
+                <span class="stat-text-dashboard">Pending Requests</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number-dashboard" id="unitsTransferred">15</span>
+                <span class="stat-text-dashboard">Units Transferred</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number-dashboard" id="livesSaved">8</span>
+                <span class="stat-text-dashboard">Lives Saved</span>
+            </div>
+        </div>
+
+        <div class="activity-table">
+            <h3>Blood Requests</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Blood Group</th>
+                        <th>Urgency</th>
+                        <th>Units</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsTable">
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>O+</td>
+                        <td>Urgent</td>
+                        <td>2</td>
+                        <td><span class="status-label pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn fulfill-btn" onclick="fulfillRequest(1)">Fulfill</button>
+                            <button class="action-btn delete-btn" onclick="deleteRequest(1)">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Priya Patel</td>
+                        <td>A-</td>
+                        <td>Standard</td>
+                        <td>1</td>
+                        <td><span class="status-label fulfilled">Fulfilled</span></td>
+                        <td>
+                            <button class="action-btn delete-btn" onclick="deleteRequest(2)">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ankit Kumar</td>
+                        <td>B+</td>
+                        <td>Urgent</td>
+                        <td>3</td>
+                        <td><span class="status-label pending">Pending</span></td>
+                        <td>
+                            <button class="action-btn fulfill-btn" onclick="fulfillRequest(3)">Fulfill</button>
+                            <button class="action-btn delete-btn" onclick="deleteRequest(3)">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <h3>Add New Request</h3>
+            <form id="newRequestForm" style="display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+                <input type="text" name="patient" placeholder="Patient Name" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;">
+                <input type="text" name="bloodGroup" placeholder="Blood Group" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;">
+                <input type="number" name="unitsRequired" placeholder="Units Needed" min="1" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;">
+                <select name="urgency" required style="padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;">
+                    <option value="Standard">Standard</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+                <button type="submit" style="grid-column: span 2; padding: 1rem; background: #D20000; color: white; border: none; border-radius: 5px; cursor: pointer;">Add Request</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 BloodChain. Saving lives through blood donation.</p>
+        <p>Connect. Donate. Save Lives.</p>
+    </div>
+</footer>
+
+<script>
+function fulfillRequest(id) {
+    alert(`Request ${id} marked as fulfilled!`);
+    // In real app, this would update the database
+}
+
+function deleteRequest(id) {
+    if (confirm('Are you sure you want to delete this request?')) {
+        alert(`Request ${id} deleted!`);
+        // In real app, this would delete from database
+    }
+}
+
+document.getElementById('newRequestForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('New blood request added!');
+    this.reset();
+});
+</script>
+
+</body>
+</html>

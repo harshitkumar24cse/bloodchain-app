@@ -1,0 +1,247 @@
+<%- include('partials/header') %>
+
+<main class="dashboard-container">
+    <h1>Welcome Back, Donor!</h1>
+
+    <div class="top-cards" id="donorCards">
+        <div class="card eligible-date-card">
+            <div class="card-content">
+                <p class="card-label">Next Eligible Donation Date</p>
+                <p class="card-main-text date" id="nextDate">Loading...</p>
+                <p class="card-sub-text" id="daysLeftText"></p>
+            </div>
+        </div>
+        <div class="card availability-card">
+            <div class="card-content">
+                <p class="card-label">Your Availability</p>
+                <button id="availabilityBtn" class="availability-btn">Loading...</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card donation-history-card">
+        <h2>Donation History</h2>
+        <ul class="history-list" id="historyList">
+            <li>Loading donation history...</li>
+        </ul>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+
+<script>
+class DonorManager {
+    constructor() {
+        this.donorData = null;
+        this.donorId = localStorage.getItem('demoDonorId');
+    }
+
+    async loadDonorData() {
+        try {
+            if (this.donorId) {
+                const response = await fetch(`/api/donors/${this.donorId}`);
+                if (response.ok) {
+                    this.donorData = await response.json();
+                    return;
+                }
+            }
+
+            const demoData = {
+                name: 'Demo Donor',
+                nextDate: 'Oct 27, 2025',
+                daysLeft: 42,
+                available: true,
+                preferredContact: 'sms',
+                history: [
+                    { place: 'City Hospital', date: 'June 27, 2025' },
+                    { place: 'Red Cross Camp', date: 'May 15, 2025' },
+                    { place: 'Gandhi Hospital', date: 'Feb 10, 2025' }
+                ]
+            };
+
+            const response = await fetch('/api/donors', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(demoData)
+            });
+
+            if (response.ok) {
+                this.donorData = await response.json();
+                this.donorId = this.donorData._id;
+                localStorage.setItem('demoDonorId', this.donorId);
+            }
+        } catch (error) {
+            console.error('Error loading donor data:', error);
+            this.loadFallbackData();
+        }
+    }
+
+    loadFallbackData() {
+        this.donorData = {
+            name: 'Demo Donor',
+            nextDate: 'Oct 27, 2025',
+            daysLeft: 42,
+            available: true,
+            preferredContact: 'sms',
+            history: [
+                { place: 'City Hospital', date: 'June 27, 2025' },
+                { place: 'Red Cross Camp', date: 'May 15, 2025' },
+                { place: 'Gandhi Hospital', date: 'Feb 10, 2025' }
+            ]
+        };
+    }
+
+    render() {
+        if (!this.donorData) return;
+
+        document.getElementById('nextDate').textContent = this.donorData.nextDate;
+        document.getElementById('daysLeftText').textContent = 
+            `You can save lives again in ${this.donorData.daysLeft} days!`;
+
+        const availabilityBtn = document.getElementById('availabilityBtn');
+        availabilityBtn.textContent = this.donorData.available ? 'Available' : 'Unavailable';
+        availabilityBtn.classList.toggle('disabled', !this.donorData.available);
+
+        const historyList = document.getElementById('historyList');
+        historyList.innerHTML = this.donorData.history.map(item => `
+            <li class="history-item">
+                <span>Donated to ${item.place}</span>
+                <span>${item.date}</span>
+            </li>
+        `).join('');
+    }
+
+    async toggleAvailability() {
+        if (!this.donorData || !this.donorId) return;
+
+        const newAvailability = !this.donorData.available;
+        
+        try {
+            const response = await fetch(`/api/donors/${this.donorId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ available: newAvailability })
+            });
+
+            if (response.ok) {
+                this.donorData.available = newAvailability;
+                this.render();
+            }
+        } catch (error) {
+            console.error('Error updating availability:', error);
+            this.donorData.available = newAvailability;
+            this.render();
+        }
+    }
+
+    async init() {
+        await this.loadDonorData();
+        this.render();
+
+        document.getElementById('availabilityBtn').addEventListener('click', () => {
+            this.toggleAvailability();
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const donorManager = new DonorManager();
+    donorManager.init();
+});
+</script>
+
+<style>
+.dashboard-container {
+    padding: 2rem 5%;
+}
+
+.dashboard-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-align: center;
+}
+
+.top-cards {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 2rem;
+    flex: 1;
+}
+
+.card-label {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.card-main-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.date {
+    color: #4CAF50;
+}
+
+.card-sub-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.availability-btn {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.availability-btn:hover {
+    background-color: #45a049;
+}
+
+.availability-btn.disabled {
+    background-color: #666;
+}
+
+.donation-history-card h2 {
+    font-size: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.history-list {
+    list-style: none;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .top-cards {
+        flex-direction: column;
+    }
+}
+</style>

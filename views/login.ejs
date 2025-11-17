@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BloodChain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://cdn.pixabay.com/photo/2024/05/27/12/20/red-blood-cell-8791098_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D20000;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        nav a:hover {
+            color: #D20000;
+        }
+        
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            color: #333;
+        }
+        
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #D20000;
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .password-group {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+        
+        .forgot-password a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        .primary-btn {
+            background: #D20000;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        
+        .primary-btn:hover {
+            background: #A30000;
+        }
+        
+        .google-btn {
+            background: white;
+            color: #333;
+            padding: 1rem 2rem;
+            border: 1px solid #dadce0;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .google-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .google-btn img {
+            height: 20px;
+        }
+        
+        footer {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="https://static8.depositphotos.com/1378583/974/v/950/depositphotos_9744288-stock-illustration-blood-logo.jpg" alt="BloodChain Logo">
+        <span>BloodChain</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/find-blood">Find Blood</a></li>
+            <li><a href="/donor-dashboard">Donor Dashboard</a></li>
+            <li><a href="/hospital-dashboard">Hospital Dashboard</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <a href="/login" style="text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #D20000; border-radius: 30px; color: #D20000; font-weight: bold; background: #D20000; color: white;">Login</a>
+    </div>
+</header>
+
+<main class="login-container">
+    <div class="login-card">
+        <h2>Login to BloodChain</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group password-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+                <span class="password-toggle" onclick="togglePassword()">👁️</span>
+            </div>
+
+            <p class="forgot-password">
+                <a href="#">Forgot your password?</a>
+            </p>
+
+            <button type="submit" class="primary-btn">Sign In</button>
+
+            <button type="button" class="google-btn">
+                <img src="https://www.google.com/favicon.ico" alt="Google">
+                Sign in with Google
+            </button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 BloodChain. Saving lives through blood donation.</p>
+        <p>Connect. Donate. Save Lives.</p>
+    </div>
+</footer>
+
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.querySelector('.password-toggle');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = '🙈';
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = '👁️';
+    }
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email && password) {
+        alert('Login successful! Welcome to BloodChain.');
+        window.location.href = '/donor-dashboard';
+    } else {
+        alert('Please fill in all fields.');
+    }
+});
+
+document.querySelector('.google-btn').addEventListener('click', function() {
+    alert('Google sign-in would be implemented here.');
+});
+</script>
+
+</body>
+</html>
